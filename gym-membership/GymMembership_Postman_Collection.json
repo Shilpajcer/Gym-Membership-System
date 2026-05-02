@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "Gym Membership System",
+    "description": "2JR23CS092 - Shilpa Umesh Mali\nAll API endpoints for the Gym Membership System backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Members",
+      "item": [
+        {
+          "name": "Create Member",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/members",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Shilpa Mali\",\n  \"email\": \"shilpa.mali@gmail.com\",\n  \"phone\": \"9876543210\",\n  \"dateOfBirth\": \"2003-05-15\",\n  \"gender\": \"FEMALE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Members",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/members"
+          }
+        },
+        {
+          "name": "Get Member by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/members/1"
+          }
+        },
+        {
+          "name": "Update Member",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/members/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Shilpa Umesh Mali\",\n  \"email\": \"shilpa.mali@gmail.com\",\n  \"phone\": \"9876543210\",\n  \"dateOfBirth\": \"2003-05-15\",\n  \"gender\": \"FEMALE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Member",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/members/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Plans",
+      "item": [
+        {
+          "name": "Create Plan - Basic",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/plans",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Basic\",\n  \"description\": \"Access to gym floor and basic equipment\",\n  \"durationMonths\": 1,\n  \"price\": 999.00\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Plan - Gold",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/plans",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Gold\",\n  \"description\": \"Full access including personal trainer sessions\",\n  \"durationMonths\": 3,\n  \"price\": 2499.00\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Plans",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/plans"
+          }
+        },
+        {
+          "name": "Get Active Plans",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/plans/active"
+          }
+        },
+        {
+          "name": "Get Plan by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/plans/1"
+          }
+        },
+        {
+          "name": "Update Plan",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/plans/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Basic\",\n  \"description\": \"Updated: Access to gym floor and cardio zone\",\n  \"durationMonths\": 1,\n  \"price\": 1099.00\n}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate Plan",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/plans/1/deactivate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Memberships",
+      "item": [
+        {
+          "name": "Assign Membership",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/memberships",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"memberId\": 1,\n  \"planId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Membership by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/memberships/1"
+          }
+        },
+        {
+          "name": "Get All Active Memberships",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/memberships/active"
+          }
+        },
+        {
+          "name": "Get Memberships by Member",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/memberships/member/1"
+          }
+        },
+        {
+          "name": "Renew Membership",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/memberships/1/renew?planId=2",
+              "query": [{ "key": "planId", "value": "2" }]
+            }
+          }
+        },
+        {
+          "name": "Cancel Membership",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/memberships/1/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alerts",
+      "item": [
+        {
+          "name": "Trigger Alert Check (manual)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/alerts/trigger"
+          }
+        },
+        {
+          "name": "Get Alerts for Membership",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/alerts/membership/1"
+          }
+        }
+      ]
+    }
+  ]
+}
