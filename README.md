@@ -1,42 +1,74 @@
-**🚀 How to Run the Project**
-1. Prerequisites
+# 🏋️ Gym Membership Management System
 
-Make sure the following are installed:
+A backend application for managing gym members, memberships, and related information.
 
-Java 17 or above
-IntelliJ IDEA
-MySQL
-Maven
-Postman
-2. Clone the Repository
+### 🛠️ Tech Stack
+
+* **Java**
+* **Spring Boot**
+* **MySQL**
+* **REST API**
+* **Postman**
+* **Maven**
+
+### ✨ Features
+
+* 👤 Manage gym members
+* 💳 Manage membership details
+* 🔄 Perform CRUD operations
+* 🌐 RESTful APIs
+* 🗄️ MySQL database integration
+
+### 🚀 How to Run
+
+**1. Prerequisites**
+
+Make sure you have:
+
+* Java 17+
+* IntelliJ IDEA
+* MySQL
+* Maven
+* Postman
+
+**2. Clone the Repository**
+
+```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
-3. Open the Project
+```
 
-Open the downloaded project in IntelliJ IDEA.
+**3. Open the Project**
+
+Open the project in IntelliJ IDEA.
 
 **4. Configure MySQL**
 
-Create a MySQL database for the project.
+Create a database and update:
 
-Update the database configuration in:
-
+```text
 src/main/resources/application.properties
+```
 
 Example:
 
+```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/gymdb
 spring.datasource.username=root
-spring.datasource.password**=YOUR_PASSWORD
-**
+spring.datasource.password=YOUR_PASSWORD
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
-
-Replace YOUR_PASSWORD with your MySQL password.
+```
 
 **5. Run the Application**
 
-Run the main Spring Boot application from IntelliJ IDEA.
+Run the Spring Boot application from IntelliJ IDEA.
 
-The backend will start at:
+The backend will be available at:
 
-http://localhost:8080
+`http://localhost:8080`
+
+### 👩‍💻 Author
+
+**Shilpa Mali**
+
+[GitHub](https://github.com/Shilpajcer)
